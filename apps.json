@@ -6,5 +6,13 @@
     "icon": "🔔",
     "color": "#6cb6ff",
     "path": "apps/interval-ding/"
+  },
+  {
+    "id": "drone-metronome",
+    "name": "Drone + Metronome",
+    "description": "Sine-wave reference note with an adjustable click track",
+    "icon": "🎵",
+    "color": "#a77bf3",
+    "path": "apps/drone-metronome/"
   }
 ]
