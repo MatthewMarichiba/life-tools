@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d1117">
+<title>Interval Ding</title>
+<style>
+  :root{color-scheme:dark}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;min-height:100dvh;background:#12161c;color:#e8edf3;font-family:system-ui,-apple-system,sans-serif;
+    display:flex;flex-direction:column;align-items:center;gap:22px;
+    padding:max(24px,env(safe-area-inset-top)) 20px max(24px,env(safe-area-inset-bottom))}
+  h1{font-size:18px;font-weight:600;margin:0;opacity:.8;letter-spacing:.02em}
+  .back{align-self:flex-start;color:#e8edf3;text-decoration:none;font-size:15px;opacity:.8;padding:6px 4px}
+  .ring{position:relative;width:min(78vw,300px);aspect-ratio:1}
+  .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+  .ring circle{fill:none;stroke-width:10}
+  .track{stroke:#232a34}
+  .prog{stroke:#6cb6ff;stroke-linecap:round;transition:stroke-dashoffset .25s linear}
+  .time{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .time b{font-size:56px;font-variant-numeric:tabular-nums;font-weight:600}
+  .time span{font-size:14px;opacity:.6;margin-top:4px}
+  .flash .prog{stroke:#9be3a5}
+  .presets{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+  button{font:inherit;border:0;border-radius:14px;color:inherit;cursor:pointer}
+  .chip{background:#1d242e;padding:12px 18px;font-size:16px}
+  .chip.on{background:#2b5d8f}
+  .custom{display:flex;gap:8px;align-items:center}
+  input[type=number]{width:72px;font:inherit;font-size:18px;text-align:center;padding:10px;border-radius:12px;border:1px solid #2c3541;background:#1a2028;color:inherit}
+  .main{width:min(86vw,320px);padding:18px;font-size:20px;font-weight:600;background:#2f8f5b}
+  .main.stop{background:#b5473f}
+  .row{display:flex;align-items:center;gap:12px;width:min(86vw,320px)}
+  .row input{flex:1}
+  .small{background:#1d242e;padding:10px 14px;font-size:14px}
+  .note{font-size:12px;opacity:.6;text-align:center;max-width:320px;line-height:1.4}
+
+  /* swirling background */
+  .bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:#0d1117}
+  .bg i{position:absolute;left:50%;top:50%;border-radius:50%;filter:blur(60px);opacity:.55;will-change:transform}
+  .bg .s1{width:120vmax;height:120vmax;margin:-60vmax 0 0 -60vmax;opacity:.5;
+    background:conic-gradient(from 0deg,#1d3b8f,#0d1117 18%,#7a3fb5 36%,#0d1117 52%,#17a2a2 70%,#0d1117 86%,#1d3b8f);
+    animation:spin 70s linear infinite}
+  .bg .s2{width:90vmax;height:90vmax;margin:-45vmax 0 0 -45vmax;opacity:.4;
+    background:conic-gradient(from 90deg,#e0527a,transparent 25%,#4fa8ff 50%,transparent 75%,#e0527a);
+    animation:spin 50s linear infinite reverse}
+  .bg .b1{width:50vmax;height:50vmax;margin:-25vmax;background:radial-gradient(circle,#6cb6ff,transparent 65%);animation:orbit1 28s ease-in-out infinite}
+  .bg .b2{width:44vmax;height:44vmax;margin:-22vmax;background:radial-gradient(circle,#b075ff,transparent 65%);animation:orbit2 36s ease-in-out infinite}
+  .bg .b3{width:38vmax;height:38vmax;margin:-19vmax;background:radial-gradient(circle,#38d6b0,transparent 65%);animation:orbit3 42s ease-in-out infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes orbit1{0%,100%{transform:translate(-25vw,-20vh) scale(1)}50%{transform:translate(25vw,22vh) scale(1.25)}}
+  @keyframes orbit2{0%,100%{transform:translate(28vw,-14vh) scale(1.1)}50%{transform:translate(-26vw,24vh) scale(.85)}}
+  @keyframes orbit3{0%,100%{transform:translate(-8vw,28vh) scale(.9)}50%{transform:translate(12vw,-28vh) scale(1.2)}}
+  @media (prefers-reduced-motion:reduce){.bg i{animation:none}}
+
+  /* glass controls */
+  .chip,.small,input[type=number]{background:rgba(20,26,36,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.1)}
+  .chip.on{background:rgba(60,120,190,.65)}
+  .ring::before{content:"";position:absolute;inset:6%;border-radius:50%;background:rgba(10,14,20,.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  .ring svg{position:relative}
+  .main{box-shadow:0 8px 28px rgba(47,143,91,.35)}
+  .main.stop{box-shadow:0 8px 28px rgba(181,71,63,.35)}
+  .prog{filter:drop-shadow(0 0 6px rgba(108,182,255,.7))}
+  h1{text-shadow:0 1px 12px rgba(0,0,0,.5)}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><i class="s1"></i><i class="s2"></i><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
+<a class="back" href="../../">&#8249; All apps</a>
+<h1>Interval Ding</h1>
+
+<div class="ring" id="ring">
+  <svg viewBox="0 0 100 100"><circle class="track" cx="50" cy="50" r="45"/><circle class="prog" id="prog" cx="50" cy="50" r="45"/></svg>
+  <div class="time"><b id="clock">2:00</b><span id="status">Ready</span></div>
+</div>
+
+<div class="presets" id="presets"></div>
+<div class="custom">
+  <input id="min" type="number" inputmode="numeric" min="0" max="999" value="2" aria-label="Minutes"> <span>min</span>
+  <input id="sec" type="number" inputmode="numeric" min="0" max="59" value="0" aria-label="Seconds"> <span>sec</span>
+</div>
+
+<button class="main" id="go">Start</button>
+
+<div class="row">
+  <span>Volume</span>
+  <input id="vol" type="range" min="0" max="100" value="40">
+  <button class="small" id="test">Test</button>
+</div>
+
+<div class="note">Keep the app open and the screen on (it asks the phone to stay awake while running). Phones may pause timers if the screen locks.</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const C=2*Math.PI*45, prog=$('prog');
+prog.style.strokeDasharray=C; prog.style.strokeDashoffset=C;
+let ctx=null, running=false, period=120000, nextAt=0, tick=null, wake=null;
+
+function getPeriod(){
+  const m=Math.max(0,parseInt($('min').value)||0), s=Math.max(0,parseInt($('sec').value)||0);
+  return Math.max(5,m*60+s)*1000;
+}
+function fmt(ms){const t=Math.ceil(ms/1000);return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')}
+
+function ding(){
+  try{
+    ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();
+    if(ctx.state==='suspended')ctx.resume();
+    const v=Math.pow($('vol').value/100,2)*0.5, t=ctx.currentTime;
+    [[660,1],[1320,.25],[1980,.08]].forEach(([f,g])=>{
+      const o=ctx.createOscillator(), a=ctx.createGain();
+      o.type='sine'; o.frequency.value=f;
+      a.gain.setValueAtTime(0,t);
+      a.gain.linearRampToValueAtTime(v*g,t+.03);
+      a.gain.exponentialRampToValueAtTime(.0001,t+2.2);
+      o.connect(a).connect(ctx.destination);
+      o.start(t); o.stop(t+2.3);
+    });
+  }catch(e){}
+  $('ring').classList.add('flash'); setTimeout(()=>$('ring').classList.remove('flash'),700);
+}
+
+function render(){
+  if(!running){return}
+  const now=Date.now();
+  while(now>=nextAt){ding();nextAt+=period}
+  const left=nextAt-now;
+  $('clock').textContent=fmt(left);
+  prog.style.strokeDashoffset=C*(1-(period-left)/period);
+}
+
+async function keepAwake(){
+  try{wake=await navigator.wakeLock.request('screen')}catch(e){}
+}
+
+function start(){
+  period=getPeriod(); nextAt=Date.now()+period; running=true;
+  ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();
+  ctx.resume();
+  $('go').textContent='Stop'; $('go').classList.add('stop');
+  $('status').textContent='Dings every '+fmt(period);
+  keepAwake();
+  tick=setInterval(render,250); render();
+}
+function stop(){
+  running=false; clearInterval(tick);
+  try{wake&&wake.release()}catch(e){} wake=null;
+  $('go').textContent='Start'; $('go').classList.remove('stop');
+  $('status').textContent='Stopped'; $('clock').textContent=fmt(getPeriod());
+  prog.style.strokeDashoffset=C;
+}
+$('go').onclick=()=>running?stop():start();
+$('test').onclick=ding;
+
+document.addEventListener('visibilitychange',()=>{
+  if(document.visibilityState==='visible'&&running){keepAwake();render()}
+});
+
+[1,2,3,5,10].forEach(m=>{
+  const b=document.createElement('button');b.className='chip';b.textContent=m+' min';
+  b.onclick=()=>{$('min').value=m;$('sec').value=0;sync()};
+  $('presets').appendChild(b);
+});
+function sync(){
+  const p=getPeriod();
+  [...$('presets').children].forEach((b,i)=>b.classList.toggle('on',p===[1,2,3,5,10][i]*60000));
+  if(running){stop();start()} else $('clock').textContent=fmt(p);
+}
+$('min').oninput=$('sec').oninput=sync;
+sync();
+</script>
+</body>
+</html>

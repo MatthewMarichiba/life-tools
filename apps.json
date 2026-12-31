@@ -1,0 +1,10 @@
+[
+  {
+    "id": "interval-ding",
+    "name": "Interval Ding",
+    "description": "Soft repeating chime every N minutes",
+    "icon": "🔔",
+    "color": "#6cb6ff",
+    "path": "apps/interval-ding/"
+  }
+]
