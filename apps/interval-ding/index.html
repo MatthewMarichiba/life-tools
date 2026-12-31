@@ -123,7 +123,10 @@ function ding(){
 function render(){
   if(!running){return}
   const now=Date.now();
-  while(now>=nextAt){ding();nextAt+=period}
+  if(now>=nextAt){
+    ding(); // one chime, however many intervals were missed while paused
+    nextAt+=period*(Math.floor((now-nextAt)/period)+1);
+  }
   const left=nextAt-now;
   $('clock').textContent=fmt(left);
   prog.style.strokeDashoffset=C*(1-(period-left)/period);
