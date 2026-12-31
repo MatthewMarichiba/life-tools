@@ -1,4 +1,4 @@
-# Utility Stable
+# Life Tools
 
 A dashboard of small utility apps that install to a phone home screen and work offline (PWA).
 

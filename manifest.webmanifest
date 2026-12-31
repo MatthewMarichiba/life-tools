@@ -1,6 +1,6 @@
 {
-  "name": "Utility Stable",
-  "short_name": "Utilities",
+  "name": "Life Tools",
+  "short_name": "Life Tools",
   "description": "A collection of small offline utility apps.",
   "start_url": "./",
   "scope": "./",

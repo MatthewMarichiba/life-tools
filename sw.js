@@ -1,6 +1,6 @@
 // Offline support. Bump VERSION whenever you change any file so installed copies refresh.
-const VERSION = 'v1';
-const CACHE = 'utility-stable-' + VERSION;
+const VERSION = 'v2';
+const CACHE = 'life-tools-' + VERSION;
 const CORE = ['./', 'index.html', 'apps.json', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 
@@ -20,7 +20,7 @@ self.addEventListener('install', e => {
 
 self.addEventListener('activate', e => {
   e.waitUntil((async () => {
-    for (const k of await caches.keys()) if (k.startsWith('utility-stable-') && k !== CACHE) await caches.delete(k);
+    for (const k of await caches.keys()) if (k.startsWith('life-tools-') && k !== CACHE) await caches.delete(k);
     await self.clients.claim();
   })());
 });
