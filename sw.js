@@ -1,5 +1,5 @@
 // Offline support. Bump VERSION whenever you change any file so installed copies refresh.
-const VERSION = 'v4';
+const VERSION = 'v5';
 const CACHE = 'life-tools-' + VERSION;
 const CORE = ['./', 'index.html', 'apps.json', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];

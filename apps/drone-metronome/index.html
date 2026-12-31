@@ -26,53 +26,42 @@
   .top span{width:70px}
 
   button{font:inherit;color:inherit;border:0;cursor:pointer}
-  .wheel{position:relative;width:min(88vw,360px);aspect-ratio:1;margin-top:4px}
-  .note{position:absolute;width:15.5%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);
-    background:rgba(167,123,243,.16);border:1px solid rgba(255,255,255,.08);font-size:clamp(15px,4.6vw,19px);font-weight:700;
+  .notes{width:100%;max-width:420px;display:flex;gap:8px;overflow-x:auto;padding:6px 2px 10px;scroll-snap-type:x proximity;scrollbar-width:none}
+  .notes::-webkit-scrollbar{display:none}
+  /* one circle style shared by the note buttons and the beat buttons */
+  .dot{flex:none;width:46px;height:46px;border-radius:50%;scroll-snap-align:center;
+    background:rgba(167,123,243,.16);border:1px solid rgba(255,255,255,.08);font-size:17px;font-weight:700;
     backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:background .15s,transform .1s}
-  .note:active{transform:translate(-50%,-50%) scale(.93)}
-  .note.sel{background:var(--acc2);box-shadow:0 0 18px rgba(123,63,228,.6)}
-  .hub{position:absolute;left:50%;top:50%;width:41%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);
-    background:var(--acc2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
-    box-shadow:0 10px 34px rgba(0,0,0,.4)}
-  .hub.on{animation:pulse 2.4s ease-in-out infinite;background:#8d52f0}
-  @keyframes pulse{50%{box-shadow:0 0 0 14px rgba(167,123,243,.18),0 10px 34px rgba(0,0,0,.4)}}
-  .hub b{font-size:clamp(34px,11vw,46px);line-height:1}
-  .hub small{font-size:13px;opacity:.85}
-  .hub svg{width:28px;height:28px;fill:#fff;margin-top:4px}
+  .dot:active{transform:scale(.93)}
+  .dot.sel{background:var(--acc2);box-shadow:0 0 16px rgba(123,63,228,.6)}
 
   .panel{width:100%;max-width:420px;background:var(--glass);border:1px solid rgba(255,255,255,.1);border-radius:22px;
     padding:14px 16px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
   .panel h2{margin:0 0 10px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.65;font-weight:600}
-  .oct{display:flex;align-items:center;justify-content:center;gap:18px}
-  .oct button{width:54px;height:54px;border-radius:50%;background:rgba(167,123,243,.2);font-size:24px}
-  .oct button:disabled{opacity:.3}
-  .oct div{min-width:110px;text-align:center}
-  .oct b{font-size:20px}
-  .oct small{display:block;opacity:.6;font-size:12px;margin-top:2px}
-
-  .vol{display:flex;align-items:center;gap:12px;margin-top:12px;font-size:14px}
-  .vol span{width:64px;opacity:.75}
-  input[type=range]{flex:1;accent-color:var(--acc);height:36px;margin:0}
-
-  .beats{display:flex;justify-content:center;gap:12px;margin:2px 0 14px;min-height:26px}
-  .beats i{width:20px;height:20px;border-radius:50%;border:2px dashed rgba(255,255,255,.25);transition:background .06s}
-  .beats i.in{border:2px solid rgba(167,123,243,.7);background:rgba(167,123,243,.25)}
-  .beats i.hit{background:#ffb02e;border-color:#ffb02e}
-  .mrow{display:flex;align-items:center;gap:14px}
-  .play{flex:none;width:60px;height:60px;border-radius:50%;background:var(--acc2);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(123,63,228,.45)}
-  .play svg{width:26px;height:26px;fill:#fff}
+  .pitch{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .pitch .arrow{width:54px;height:54px;border-radius:50%;background:rgba(167,123,243,.2);font-size:22px;flex:none}
+  .pitch .arrow:disabled{opacity:.3}
+  .info{text-align:center;min-width:0}
+  .info small{display:block;font-size:13px;opacity:.7}
+  .info b{display:block;font-size:44px;line-height:1.05}
+  .row{display:flex;align-items:center;gap:14px}
+  .play{flex:none;width:56px;height:56px;border-radius:50%;background:var(--acc2);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(123,63,228,.45)}
+  .play svg{width:24px;height:24px;fill:#fff}
   .play.on{background:#b5473f;box-shadow:0 6px 20px rgba(181,71,63,.4)}
-  .bpmbox{flex:1;text-align:center;min-width:0}
-  .bpmval{font-size:36px;font-weight:700;background:none;padding:0 6px;border-radius:10px;line-height:1.1;font-variant-numeric:tabular-nums}
-  .bpmval small{font-size:14px;font-weight:500;opacity:.65;margin-left:4px}
-  .bpmedit{width:110px;font:inherit;font-size:34px;font-weight:700;text-align:center;border-radius:12px;border:2px solid var(--acc);background:rgba(0,0,0,.35);color:inherit;padding:0}
-  .bpmslide{margin-top:10px;display:flex;align-items:center;gap:10px;font-size:12px;opacity:.9}
-  .bpmslide span{opacity:.55;width:24px;text-align:center}
-  .bsel{display:flex;gap:8px;margin-top:12px;justify-content:center;align-items:center;font-size:14px}
-  .bsel span{opacity:.7;margin-right:4px}
-  .bsel button{width:38px;height:38px;border-radius:12px;background:rgba(167,123,243,.14);font-size:15px;font-weight:600}
-  .bsel button.on{background:var(--acc2)}
+  .vol{display:flex;align-items:center;gap:12px;font-size:14px;flex:1}
+  .vol span{width:44px;opacity:.75}
+  .below{margin-top:12px}
+  input[type=range]{flex:1;min-width:0;accent-color:var(--acc);height:36px;margin:0}
+
+  .bpmbtn{display:block;margin:0 auto;font-size:40px;font-weight:700;background:none;padding:0 8px;line-height:1.1;font-variant-numeric:tabular-nums}
+  .bpmbtn small{font-size:14px;font-weight:500;opacity:.65;margin-left:4px}
+  .bpmedit{display:block;margin:0 auto;width:120px;font:inherit;font-size:36px;font-weight:700;text-align:center;border-radius:12px;border:2px solid var(--acc);background:rgba(0,0,0,.35);color:inherit;padding:0}
+  .bpmslide{margin-top:4px;display:flex;align-items:center;gap:10px;font-size:12px}
+  .bpmslide span{opacity:.55;width:26px;text-align:center}
+  .beats{display:flex;gap:8px;justify-content:space-between;margin-top:10px}
+  .dot.off{background:rgba(255,255,255,.06);opacity:.4;box-shadow:none}
+  .dot.hit{background:#ffb02e;color:#201300;box-shadow:0 0 18px rgba(255,176,46,.6);animation:throb .28s ease-out}
+  @keyframes throb{0%{transform:scale(1.28)}100%{transform:scale(1)}}
   .hint{font-size:12px;opacity:.5;text-align:center;max-width:380px;line-height:1.4}
 </style>
 </head>
@@ -80,37 +69,32 @@
 <div class="bg" aria-hidden="true"><i class="a"></i><i class="b"></i></div>
 <div class="top"><a class="back" href="../../">&#8249; All apps</a><h1>Drone + Metronome</h1><span></span></div>
 
-<div class="wheel" id="wheel">
-  <button class="hub" id="hub" aria-label="Play or stop drone">
-    <small id="hubOct">Octave 3</small><b id="hubNote">A3</b><small id="hubHz">220.0 Hz</small>
-    <svg id="hubIcon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-  </button>
-</div>
+<div class="notes" id="notes" role="group" aria-label="Note"></div>
 
 <div class="panel">
-  <div class="oct">
-    <button id="octDown" aria-label="Octave down">&#9660;</button>
-    <div><b id="octLabel">Medium</b><small id="octSub">Octave 3</small></div>
-    <button id="octUp" aria-label="Octave up">&#9650;</button>
+  <div class="pitch">
+    <button class="arrow" id="octDown" aria-label="Octave down">&#9660;</button>
+    <div class="info"><small id="hubOct">Octave 3</small><b id="hubNote">A3</b><small id="hubHz">220.0 Hz</small></div>
+    <button class="arrow" id="octUp" aria-label="Octave up">&#9650;</button>
   </div>
-  <div class="vol"><span>Drone</span><input id="droneVol" type="range" min="0" max="100" aria-label="Drone volume"></div>
+  <div class="row below">
+    <button class="play" id="hub" aria-label="Play or stop drone"><svg id="hubIcon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+    <div class="vol"><span>Drone</span><input id="droneVol" type="range" min="0" max="100" aria-label="Drone volume"></div>
+  </div>
 </div>
 
 <div class="panel">
   <h2>Metronome</h2>
-  <div class="beats" id="beats"></div>
-  <div class="mrow">
+  <div class="row">
     <button class="play" id="mplay" aria-label="Start or stop metronome"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
-    <div class="bpmbox">
-      <button class="bpmval" id="bpmBtn" aria-label="Tap to type a tempo"><span id="bpmNum">80</span><small>BPM</small></button>
-    </div>
+    <div style="flex:1;min-width:0" id="bpmBox"><button class="bpmbtn" id="bpmBtn" aria-label="Tap to type a tempo"><span id="bpmNum">80</span><small>BPM</small></button></div>
   </div>
   <div class="bpmslide"><span>40</span><input id="bpm" type="range" min="40" max="200" step="1" aria-label="Tempo"><span>200</span></div>
-  <div class="bsel" id="bsel"><span>Beats</span></div>
-  <div class="vol"><span>Click</span><input id="metVol" type="range" min="0" max="100" aria-label="Metronome volume"></div>
+  <div class="beats" id="beats" role="group" aria-label="Beats per bar"></div>
+  <div class="row below"><div class="vol"><span>Click</span><input id="metVol" type="range" min="0" max="100" aria-label="Metronome volume"></div></div>
 </div>
 
-<div class="hint">Tap the BPM number to type a tempo. Settings are remembered on this device. Keep the screen on while playing.</div>
+<div class="hint">Tap a beat number to set the bar length. Tap the BPM number to type a tempo. Settings are remembered on this device. Keep the screen on while playing.</div>
 
 <script>
 const $=id=>document.getElementById(id);
@@ -190,9 +174,9 @@ function metStop(){
 }
 function flash(i){
   if(!mOn)return;
-  const el=$('beats').children[i]; if(!el)return;
-  [...$('beats').children].forEach(e=>e.classList.remove('hit'));
-  el.classList.add('hit');
+  const bs=$('beats').children, el=bs[i]; if(!el)return;
+  [...bs].forEach(e=>e.classList.remove('hit'));
+  void el.offsetWidth; el.classList.add('hit');
 }
 
 /* keep screen awake while anything plays */
@@ -207,19 +191,18 @@ async function wakeCheck(){
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')wakeCheck()});
 
 /* ---------- UI ---------- */
-const wheel=$('wheel'), noteBtns=[];
+const noteBtns=[];
 NAMES.forEach((n,i)=>{
-  const a=(i/12)*2*Math.PI-Math.PI/2, r=37;
   const b=document.createElement('button');
-  b.className='note'; b.textContent=n;
-  b.style.left=(50+r*Math.cos(a))+'%'; b.style.top=(50+r*Math.sin(a))+'%';
+  b.className='dot'; b.textContent=n; b.setAttribute('aria-label',n);
   b.onclick=()=>{S.note=i;save();paint();droneUpdate()};
-  wheel.appendChild(b); noteBtns.push(b);
+  $('notes').appendChild(b); noteBtns.push(b);
 });
+const beatBtns=[];
 for(let i=1;i<=6;i++){
-  const b=document.createElement('button'); b.textContent=i;
+  const b=document.createElement('button'); b.className='dot'; b.textContent=i; b.setAttribute('aria-label','Beat '+i);
   b.onclick=()=>{S.beats=i;save();beatIdx=0;paint()};
-  $('bsel').appendChild(b);
+  $('beats').appendChild(b); beatBtns.push(b);
 }
 const PLAY='<path d="M8 5v14l11-7z"/>', STOP='<path d="M6 6h12v12H6z"/>';
 function paint(){
@@ -229,15 +212,11 @@ function paint(){
   $('hubHz').textContent=freq().toFixed(1)+' Hz';
   $('hubIcon').innerHTML=droneOn?STOP:PLAY;
   $('hub').classList.toggle('on',droneOn);
-  $('octLabel').textContent=S.oct<3?'Low':S.oct>3?'High':'Medium';
-  $('octSub').textContent='Octave '+S.oct;
   $('octDown').disabled=S.oct<=1; $('octUp').disabled=S.oct>=6;
   $('droneVol').value=S.droneVol; $('metVol').value=S.metVol;
   $('bpm').value=clamp(S.bpm,40,200);
   const num=$('bpmNum'); if(num)num.textContent=S.bpm;
-  [...$('bsel').querySelectorAll('button')].forEach((b,i)=>b.classList.toggle('on',i+1===S.beats));
-  const bt=$('beats');
-  if(bt.children.length!==S.beats){bt.innerHTML='';for(let i=0;i<S.beats;i++){const d=document.createElement('i');d.className='in';bt.appendChild(d)}}
+  beatBtns.forEach((b,i)=>{b.classList.toggle('sel',i<S.beats);b.classList.toggle('off',i>=S.beats)});
   $('mplay').classList.toggle('on',mOn);
   $('mplay').querySelector('svg').innerHTML=mOn?STOP:PLAY;
 }
@@ -252,7 +231,7 @@ $('bpm').oninput=e=>{S.bpm=+e.target.value;save();$('bpmNum').textContent=S.bpm}
 
 /* tap the BPM number to type a tempo */
 $('bpmBtn').onclick=()=>{
-  const box=$('bpmBtn').parentNode; if(box.querySelector('input'))return;
+  const box=$('bpmBox'); if(box.querySelector('input'))return;
   const inp=document.createElement('input');
   inp.className='bpmedit'; inp.type='number'; inp.inputMode='numeric'; inp.min=20; inp.max=300; inp.value=S.bpm;
   $('bpmBtn').style.display='none'; box.appendChild(inp); inp.focus(); inp.select();
@@ -267,6 +246,7 @@ $('bpmBtn').onclick=()=>{
 };
 
 paint();
+noteBtns[S.note].scrollIntoView({inline:'center',block:'nearest'});
 </script>
 </body>
 </html>
