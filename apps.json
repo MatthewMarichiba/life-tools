@@ -10,7 +10,7 @@
   {
     "id": "drone-metronome",
     "name": "Drone + Metronome",
-    "description": "Sine-wave reference note with an adjustable click track",
+    "description": "Sine-wave reference note with metronome click",
     "icon": "🎵",
     "color": "#a77bf3",
     "path": "apps/drone-metronome/"
