@@ -14,5 +14,13 @@
     "icon": "🎵",
     "color": "#a77bf3",
     "path": "apps/drone-metronome/"
+  },
+  {
+    "id": "staff-sketch",
+    "name": "Staff Sketch",
+    "description": "Drag notes onto a staff, play them, export MusicXML",
+    "icon": "🎼",
+    "color": "#4fd1a5",
+    "path": "apps/staff-sketch/"
   }
 ]
