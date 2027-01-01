@@ -11,7 +11,7 @@
   body{margin:0;min-height:100dvh;background:#14101f;color:#ece7f7;font-family:system-ui,-apple-system,sans-serif;
     display:flex;flex-direction:column;align-items:center;gap:16px;
     padding:max(14px,env(safe-area-inset-top)) 18px max(28px,env(safe-area-inset-bottom));
-    user-select:none;-webkit-user-select:none}
+    user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
   .bg{position:fixed;inset:0;z-index:-1;overflow:hidden}
   .bg i{position:absolute;left:50%;top:50%;border-radius:50%;filter:blur(70px);opacity:.45}
   .bg .a{width:90vmax;height:90vmax;margin:-45vmax;background:conic-gradient(from 0deg,#3b1d8f,#14101f 25%,#8a3fb5 45%,#14101f 70%,#1b5fa8 88%,#3b1d8f);animation:spin 90s linear infinite}
@@ -26,87 +26,113 @@
   .top span{width:70px}
 
   button{font:inherit;color:inherit;border:0;cursor:pointer}
-  .notes{width:100%;max-width:420px;display:flex;gap:8px;overflow-x:auto;padding:6px 2px 10px;scroll-snap-type:x proximity;scrollbar-width:none}
-  .notes::-webkit-scrollbar{display:none}
+  svg.i{width:1em;height:1em;fill:currentColor;flex:none}
+
+  /* keyboard-style note layout: sharps sit between the "white" notes */
+  .keys{width:100%;max-width:420px;display:grid;grid-template-columns:repeat(14,1fr);row-gap:8px;padding:0 2px}
+  .keys .dot{grid-column:span 2;justify-self:center}
+
   /* one circle style shared by the note buttons and the beat buttons */
-  .dot{flex:none;width:46px;height:46px;border-radius:50%;scroll-snap-align:center;
+  .dot{width:min(46px,100%);aspect-ratio:1;border-radius:50%;padding:0;
     background:rgba(167,123,243,.16);border:1px solid rgba(255,255,255,.08);font-size:17px;font-weight:700;
     backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:background .15s,transform .1s}
   .dot:active{transform:scale(.93)}
   .dot.sel{background:var(--acc2);box-shadow:0 0 16px rgba(123,63,228,.6)}
+  .dot.off{background:rgba(255,255,255,.06);opacity:.4;box-shadow:none}
+  .dot.hit{background:#ffb02e;color:#201300;box-shadow:0 0 18px rgba(255,176,46,.6);animation:throb .28s ease-out}
+  @keyframes throb{0%{transform:scale(1.28)}100%{transform:scale(1)}}
 
   .panel{width:100%;max-width:420px;background:var(--glass);border:1px solid rgba(255,255,255,.1);border-radius:22px;
     padding:14px 16px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-  .panel h2{margin:0 0 10px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.65;font-weight:600}
-  .pitch{display:flex;align-items:center;justify-content:space-between;gap:10px}
-  .pitch .arrow{width:54px;height:54px;border-radius:50%;background:rgba(167,123,243,.2);font-size:22px;flex:none}
-  .pitch .arrow:disabled{opacity:.3}
-  .info{text-align:center;min-width:0}
-  .info small{display:block;font-size:13px;opacity:.7}
-  .info b{display:block;font-size:44px;line-height:1.05}
+  .head{display:flex;align-items:center;justify-content:space-between;margin:0 0 12px;min-height:34px}
+  .head h2{margin:0;display:flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.75;font-weight:600}
+  .head h2 svg{font-size:18px}
+  .tap{background:rgba(167,123,243,.22);border-radius:999px;padding:8px 18px;font-size:14px;font-weight:700;letter-spacing:.04em}
+  .tap:active{background:var(--acc2)}
+
   .row{display:flex;align-items:center;gap:14px}
   .play{flex:none;width:56px;height:56px;border-radius:50%;background:var(--acc2);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(123,63,228,.45)}
   .play svg{width:24px;height:24px;fill:#fff}
-  .play.on{background:#b5473f;box-shadow:0 6px 20px rgba(181,71,63,.4)}
-  .vol{display:flex;align-items:center;gap:12px;font-size:14px;flex:1}
-  .vol span{width:44px;opacity:.75}
-  .below{margin-top:12px}
+  .play.on{background:#8d52f0}
+  .info{flex:1;min-width:0;text-align:center}
+  .info small{display:block;font-size:13px;opacity:.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .info b{display:block;font-size:40px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .info b.chord{font-size:24px;line-height:1.5}
+  .oct{flex:none;display:flex;flex-direction:column;gap:6px}
+  .oct button{width:44px;height:38px;border-radius:12px;background:rgba(167,123,243,.22);font-size:15px}
+  .oct button:disabled{opacity:.3}
+  .vol{display:flex;align-items:center;gap:12px;margin-top:10px}
+  .vol svg{font-size:24px;opacity:.75}
   input[type=range]{flex:1;min-width:0;accent-color:var(--acc);height:36px;margin:0}
 
   .bpmbtn{display:block;margin:0 auto;font-size:40px;font-weight:700;background:none;padding:0 8px;line-height:1.1;font-variant-numeric:tabular-nums}
   .bpmbtn small{font-size:14px;font-weight:500;opacity:.65;margin-left:4px}
-  .bpmedit{display:block;margin:0 auto;width:120px;font:inherit;font-size:36px;font-weight:700;text-align:center;border-radius:12px;border:2px solid var(--acc);background:rgba(0,0,0,.35);color:inherit;padding:0}
+  .bpmedit{display:block;margin:0 auto;width:130px;font:inherit;font-size:34px;font-weight:700;text-align:center;border-radius:12px;border:2px solid var(--acc);background:rgba(0,0,0,.35);color:inherit;padding:0;user-select:text;-webkit-user-select:text}
   .bpmslide{margin-top:4px;display:flex;align-items:center;gap:10px;font-size:12px}
   .bpmslide span{opacity:.55;width:26px;text-align:center}
   .beats{display:flex;gap:8px;justify-content:space-between;margin-top:10px}
-  .dot.off{background:rgba(255,255,255,.06);opacity:.4;box-shadow:none}
-  .dot.hit{background:#ffb02e;color:#201300;box-shadow:0 0 18px rgba(255,176,46,.6);animation:throb .28s ease-out}
-  @keyframes throb{0%{transform:scale(1.28)}100%{transform:scale(1)}}
-  .hint{font-size:12px;opacity:.5;text-align:center;max-width:380px;line-height:1.4}
+  .beats .dot{width:46px}
 </style>
 </head>
 <body>
 <div class="bg" aria-hidden="true"><i class="a"></i><i class="b"></i></div>
 <div class="top"><a class="back" href="../../">&#8249; All apps</a><h1>Drone + Metronome</h1><span></span></div>
 
-<div class="notes" id="notes" role="group" aria-label="Note"></div>
-
 <div class="panel">
-  <div class="pitch">
-    <button class="arrow" id="octDown" aria-label="Octave down">&#9660;</button>
-    <div class="info"><small id="hubOct">Octave 3</small><b id="hubNote">A3</b><small id="hubHz">220.0 Hz</small></div>
-    <button class="arrow" id="octUp" aria-label="Octave up">&#9650;</button>
+  <div class="head"><h2><svg class="i" viewBox="0 0 24 24"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg>Drone Note</h2></div>
+  <div class="keys" id="keys" role="group" aria-label="Notes"></div>
+  <div class="row" style="margin-top:14px">
+    <button class="play" id="hub" aria-label="Play or pause drone"><svg id="hubIcon" viewBox="0 0 24 24"></svg></button>
+    <div class="info"><small id="hubOct">Octave 4</small><b id="hubNote">A4</b><small id="hubHz">440.0 Hz</small></div>
+    <div class="oct">
+      <button id="octUp" aria-label="Octave up">&#9650;</button>
+      <button id="octDown" aria-label="Octave down">&#9660;</button>
+    </div>
   </div>
-  <div class="row below">
-    <button class="play" id="hub" aria-label="Play or stop drone"><svg id="hubIcon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
-    <div class="vol"><span>Drone</span><input id="droneVol" type="range" min="0" max="100" aria-label="Drone volume"></div>
+  <div class="vol">
+    <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>
+    <input id="droneVol" type="range" min="0" max="100" aria-label="Drone volume">
   </div>
 </div>
 
 <div class="panel">
-  <h2>Metronome</h2>
+  <div class="head">
+    <h2><svg class="i" viewBox="0 0 24 24"><path d="M9.6 2h4.8l4.4 18.2c.2.9-.5 1.8-1.4 1.8H6.6c-.9 0-1.6-.9-1.4-1.8L9.6 2zm1.5 2.2L7.5 20h9L12.9 4.2h-1.8zM11 16.5l4.6-9.7 1.6.8-4.6 9.7H11v-.8z"/></svg>Metronome</h2>
+    <button class="tap" id="tap">Tap</button>
+  </div>
   <div class="row">
-    <button class="play" id="mplay" aria-label="Start or stop metronome"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+    <button class="play" id="mplay" aria-label="Start or pause metronome"><svg viewBox="0 0 24 24"></svg></button>
     <div style="flex:1;min-width:0" id="bpmBox"><button class="bpmbtn" id="bpmBtn" aria-label="Tap to type a tempo"><span id="bpmNum">80</span><small>BPM</small></button></div>
   </div>
   <div class="bpmslide"><span>40</span><input id="bpm" type="range" min="40" max="200" step="1" aria-label="Tempo"><span>200</span></div>
   <div class="beats" id="beats" role="group" aria-label="Beats per bar"></div>
-  <div class="row below"><div class="vol"><span>Click</span><input id="metVol" type="range" min="0" max="100" aria-label="Metronome volume"></div></div>
+  <div class="vol">
+    <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>
+    <input id="metVol" type="range" min="0" max="100" aria-label="Metronome volume">
+  </div>
 </div>
-
-<div class="hint">Tap a beat number to set the bar length. Tap the BPM number to type a tempo. Settings are remembered on this device. Keep the screen on while playing.</div>
 
 <script>
 const $=id=>document.getElementById(id);
 const NAMES=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'];
-const KEY='life-tools:drone-metronome:v1';
-const DEF={note:9,oct:3,droneVol:45,bpm:80,beats:2,metVol:55};
+const DEF={notes:[9],oct:4,droneVol:45,bpm:80,beats:2,metVol:55};
+const KEY='life-tools:drone-metronome:v2', OLD='life-tools:drone-metronome:v1';
 let S={...DEF};
-try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+try{
+  const cur=localStorage.getItem(KEY);
+  if(cur)Object.assign(S,JSON.parse(cur));
+  else{ // carry over tempo, volumes and beats from the first version
+    const o=JSON.parse(localStorage.getItem(OLD)||'{}');
+    for(const k of ['droneVol','bpm','beats','metVol'])if(k in o)S[k]=o[k];
+  }
+}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
-S.note=clamp(S.note|0,0,11);S.oct=clamp(S.oct|0,1,6);S.beats=clamp(S.beats|0,1,6);
-S.bpm=clamp(Math.round(S.bpm)||80,20,300);
+S.notes=(Array.isArray(S.notes)?S.notes:[9]).map(n=>n|0).filter(n=>n>=0&&n<12);
+if(!S.notes.length)S.notes=[9];
+S.oct=clamp(S.oct|0,1,6); S.beats=clamp(S.beats|0,1,6);
+S.bpm=clamp(Math.round((+S.bpm||80)*10)/10,20,300);
+const fmtBpm=v=>String(Math.round(v*10)/10);
 
 /* ---------- audio ---------- */
 let ctx=null, master=null;
@@ -119,31 +145,39 @@ function audio(){
   return ctx;
 }
 const vol=v=>Math.pow(v/100,2);
-const freq=()=>440*Math.pow(2,((12*(S.oct+1)+S.note)-69)/12);
+const midi=n=>12*(S.oct+1)+n;
+const hz=m=>440*Math.pow(2,(m-69)/12);
 
-/* drone: one sine oscillator, smooth fade in/out, glides between notes */
-let droneOn=false, dOsc=null, dGain=null;
+/* drone: one sine voice per selected note, summed into a bus that keeps chords from getting louder */
+let droneOn=false, bus=null;
+const voices=new Map();
+const busLevel=()=>vol(S.droneVol)*.6/Math.sqrt(Math.max(1,S.notes.length));
+function fadeOut(v){
+  const t=ctx.currentTime;
+  v.g.gain.cancelScheduledValues(t); v.g.gain.setValueAtTime(v.g.gain.value,t);
+  v.g.gain.linearRampToValueAtTime(0,t+.12); v.o.stop(t+.15);
+}
+function droneSync(){
+  if(!droneOn)return;
+  const t=ctx.currentTime, want=new Set(S.notes.map(midi));
+  for(const [m,v] of voices)if(!want.has(m)){fadeOut(v);voices.delete(m)}
+  for(const m of want)if(!voices.has(m)){
+    const o=ctx.createOscillator(), g=ctx.createGain();
+    o.type='sine'; o.frequency.value=hz(m);
+    g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(1,t+.08);
+    o.connect(g).connect(bus); o.start(t); voices.set(m,{o,g});
+  }
+  bus.gain.setTargetAtTime(busLevel(),t,.03);
+}
 function droneStart(){
-  const c=audio(), t=c.currentTime;
-  dOsc=c.createOscillator(); dGain=c.createGain();
-  dOsc.type='sine'; dOsc.frequency.value=freq();
-  dGain.gain.setValueAtTime(0,t);
-  dGain.gain.linearRampToValueAtTime(vol(S.droneVol)*.6,t+.08);
-  dOsc.connect(dGain).connect(master); dOsc.start(t);
-  droneOn=true; paint(); wakeCheck();
+  const c=audio();
+  bus=c.createGain(); bus.gain.value=busLevel(); bus.connect(master);
+  droneOn=true; droneSync(); paint(); wakeCheck();
 }
 function droneStop(){
-  if(!dOsc)return;
-  const c=ctx, t=c.currentTime, o=dOsc, g=dGain;
-  g.gain.cancelScheduledValues(t); g.gain.setValueAtTime(g.gain.value,t);
-  g.gain.linearRampToValueAtTime(0,t+.12); o.stop(t+.15);
-  dOsc=dGain=null; droneOn=false; paint(); wakeCheck();
-}
-function droneUpdate(){
-  if(!dOsc)return;
-  const t=ctx.currentTime;
-  dOsc.frequency.setTargetAtTime(freq(),t,.015);
-  dGain.gain.setTargetAtTime(vol(S.droneVol)*.6,t,.03);
+  if(!droneOn)return;
+  for(const v of voices.values())fadeOut(v);
+  voices.clear(); droneOn=false; paint(); wakeCheck();
 }
 
 /* metronome: look-ahead scheduler, sine clicks (accent on beat 1) */
@@ -170,12 +204,12 @@ function metStart(){
 }
 function metStop(){
   mOn=false; clearInterval(mTimer); paint(); wakeCheck();
-  [...$('beats').children].forEach(e=>e.classList.remove('hit'));
+  beatBtns.forEach(e=>e.classList.remove('hit'));
 }
 function flash(i){
   if(!mOn)return;
-  const bs=$('beats').children, el=bs[i]; if(!el)return;
-  [...bs].forEach(e=>e.classList.remove('hit'));
+  const el=beatBtns[i]; if(!el)return;
+  beatBtns.forEach(e=>e.classList.remove('hit'));
   void el.offsetWidth; el.classList.add('hit');
 }
 
@@ -191,54 +225,95 @@ async function wakeCheck(){
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')wakeCheck()});
 
 /* ---------- UI ---------- */
+/* keyboard layout on a 14-column grid: each "white" note spans 2 columns, each sharp straddles two whites */
+const WHITE=[0,2,4,5,7,9,11], SHARP={1:2,3:4,6:8,8:10,10:12}; // note -> starting column (1-based)
 const noteBtns=[];
 NAMES.forEach((n,i)=>{
   const b=document.createElement('button');
   b.className='dot'; b.textContent=n; b.setAttribute('aria-label',n);
-  b.onclick=()=>{S.note=i;save();paint();droneUpdate()};
-  $('notes').appendChild(b); noteBtns.push(b);
+  const w=WHITE.indexOf(i);
+  b.style.gridRow=w>=0?2:1;
+  b.style.gridColumn=((w>=0?w*2+1:SHARP[i]))+' / span 2';
+  $('keys').appendChild(b); noteBtns.push(b);
 });
+
+/* Hold one note and press another to build a chord; a lone tap replaces the chord with that note. */
+const held=new Set();
+noteBtns.forEach((b,i)=>{
+  b.addEventListener('pointerdown',e=>{
+    e.preventDefault();
+    const add=held.size>0||e.shiftKey||e.ctrlKey||e.metaKey;
+    held.add(e.pointerId);
+    if(add){
+      const at=S.notes.indexOf(i);
+      if(at>=0){if(S.notes.length>1)S.notes.splice(at,1)}
+      else S.notes.push(i);
+    }else S.notes=[i];
+    save(); paint(); droneSync();
+  });
+  b.addEventListener('contextmenu',e=>e.preventDefault());
+});
+const release=e=>held.delete(e.pointerId);
+addEventListener('pointerup',release); addEventListener('pointercancel',release);
+addEventListener('blur',()=>held.clear());
+
 const beatBtns=[];
 for(let i=1;i<=6;i++){
   const b=document.createElement('button'); b.className='dot'; b.textContent=i; b.setAttribute('aria-label','Beat '+i);
   b.onclick=()=>{S.beats=i;save();beatIdx=0;paint()};
   $('beats').appendChild(b); beatBtns.push(b);
 }
-const PLAY='<path d="M8 5v14l11-7z"/>', STOP='<path d="M6 6h12v12H6z"/>';
+
+const PLAY='<path d="M8 5v14l11-7z"/>', PAUSE='<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>';
 function paint(){
-  noteBtns.forEach((b,i)=>b.classList.toggle('sel',i===S.note));
-  $('hubNote').textContent=NAMES[S.note]+S.oct;
-  $('hubOct').textContent='Octave '+S.oct;
-  $('hubHz').textContent=freq().toFixed(1)+' Hz';
-  $('hubIcon').innerHTML=droneOn?STOP:PLAY;
+  noteBtns.forEach((b,i)=>b.classList.toggle('sel',S.notes.includes(i)));
+  const sorted=[...S.notes].sort((a,b)=>a-b), one=sorted.length===1;
+  $('hubNote').textContent=sorted.map(n=>NAMES[n]+S.oct).join(' ');
+  $('hubNote').classList.toggle('chord',!one);
+  $('hubOct').textContent=one?'Octave '+S.oct:'Octave '+S.oct+' \u00b7 chord';
+  $('hubHz').textContent=one?hz(midi(sorted[0])).toFixed(1)+' Hz':sorted.map(n=>Math.round(hz(midi(n)))).join(' \u00b7 ')+' Hz';
+  $('hubIcon').innerHTML=droneOn?PAUSE:PLAY;
   $('hub').classList.toggle('on',droneOn);
   $('octDown').disabled=S.oct<=1; $('octUp').disabled=S.oct>=6;
   $('droneVol').value=S.droneVol; $('metVol').value=S.metVol;
   $('bpm').value=clamp(S.bpm,40,200);
-  const num=$('bpmNum'); if(num)num.textContent=S.bpm;
+  const num=$('bpmNum'); if(num)num.textContent=fmtBpm(S.bpm);
   beatBtns.forEach((b,i)=>{b.classList.toggle('sel',i<S.beats);b.classList.toggle('off',i>=S.beats)});
   $('mplay').classList.toggle('on',mOn);
-  $('mplay').querySelector('svg').innerHTML=mOn?STOP:PLAY;
+  $('mplay').querySelector('svg').innerHTML=mOn?PAUSE:PLAY;
 }
 
 $('hub').onclick=()=>droneOn?droneStop():droneStart();
 $('mplay').onclick=()=>mOn?metStop():metStart();
-$('octDown').onclick=()=>{if(S.oct>1){S.oct--;save();paint();droneUpdate()}};
-$('octUp').onclick=()=>{if(S.oct<6){S.oct++;save();paint();droneUpdate()}};
-$('droneVol').oninput=e=>{S.droneVol=+e.target.value;save();droneUpdate()};
+$('octDown').onclick=()=>{if(S.oct>1){S.oct--;save();paint();droneSync()}};
+$('octUp').onclick=()=>{if(S.oct<6){S.oct++;save();paint();droneSync()}};
+$('droneVol').oninput=e=>{S.droneVol=+e.target.value;save();droneSync()};
 $('metVol').oninput=e=>{S.metVol=+e.target.value;save()};
-$('bpm').oninput=e=>{S.bpm=+e.target.value;save();$('bpmNum').textContent=S.bpm};
+$('bpm').oninput=e=>{S.bpm=+e.target.value;save();$('bpmNum').textContent=fmtBpm(S.bpm)};
 
-/* tap the BPM number to type a tempo */
+/* tap tempo: average of the last 2-5 taps; a pause of over 2.5 s starts a fresh count */
+let taps=[];
+$('tap').addEventListener('pointerdown',e=>{
+  e.preventDefault();
+  const now=performance.now();
+  if(taps.length&&now-taps[taps.length-1]>2500)taps=[];
+  taps.push(now); if(taps.length>5)taps.shift();
+  if(taps.length>=2){
+    const avg=(taps[taps.length-1]-taps[0])/(taps.length-1);
+    S.bpm=clamp(Math.round(60000/avg*10)/10,20,300); save(); paint();
+  }
+});
+
+/* tap the BPM number to type a tempo (one decimal allowed) */
 $('bpmBtn').onclick=()=>{
   const box=$('bpmBox'); if(box.querySelector('input'))return;
   const inp=document.createElement('input');
-  inp.className='bpmedit'; inp.type='number'; inp.inputMode='numeric'; inp.min=20; inp.max=300; inp.value=S.bpm;
+  inp.className='bpmedit'; inp.type='number'; inp.inputMode='decimal'; inp.min=20; inp.max=300; inp.step=0.1; inp.value=S.bpm;
   $('bpmBtn').style.display='none'; box.appendChild(inp); inp.focus(); inp.select();
   let done=false;
   const commit=ok=>{
     if(done)return; done=true;
-    if(ok){const v=parseInt(inp.value); if(v>0){S.bpm=clamp(v,20,300);save()}}
+    if(ok){const v=parseFloat(inp.value); if(v>0){S.bpm=clamp(Math.round(v*10)/10,20,300);save()}}
     inp.remove(); $('bpmBtn').style.display=''; paint();
   };
   inp.onkeydown=e=>{if(e.key==='Enter')commit(true);else if(e.key==='Escape')commit(false)};
@@ -246,7 +321,6 @@ $('bpmBtn').onclick=()=>{
 };
 
 paint();
-noteBtns[S.note].scrollIntoView({inline:'center',block:'nearest'});
 </script>
 </body>
 </html>
